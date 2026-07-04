@@ -38,7 +38,7 @@ typedef struct _VerveEnv      VerveEnv;
 #define VERVE_IS_ENV_CLASS(klass) (G_TYPE_CHECK_CLASS_TYPE ((klass), VERVE_TYPE_ENV))
 #define VERVE_ENV_GET_CLASS(obj)  (G_TYPE_INSTANCE_GET_CLASS ((obj), VERVE_TYPE_ENV, VerveEnvClass))
 
-GType        verve_env_get_type          (void) G_GNUC_CONST;
+GType        verve_env_get_type          (void);
 VerveEnv    *verve_env_get               (void);
 gchar      **verve_env_get_path          (VerveEnv *env);
 GList       *verve_env_get_path_binaries (VerveEnv *env);
