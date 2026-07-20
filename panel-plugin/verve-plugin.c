@@ -635,23 +635,17 @@ verve_plugin_update_colors (XfcePanelPlugin *plugin,
   // Write CSS to temporary file
   write_string (output_stream, "*{color:", "");
   if (fg_color_str) {
-    if (verve->fg_color_str) {
-      g_free (verve->fg_color_str);
-    }
+    g_free (verve->fg_color_str);
     verve->fg_color_str = g_strdup (fg_color_str);
   }
   write_string (output_stream, verve->fg_color_str, "unset");
   if (bg_color_str) {
-    if (verve->bg_color_str) {
-      g_free (verve->bg_color_str);
-    }
+    g_free (verve->bg_color_str);
     verve->bg_color_str = g_strdup (bg_color_str);
   }
   write_string (output_stream, ";background-color:", "");
   if (base_color_str) {
-    if (verve->base_color_str) {
-      g_free (verve->base_color_str);
-    }
+    g_free (verve->base_color_str);
     verve->base_color_str = g_strdup (base_color_str);
   }
   write_string (output_stream, verve->base_color_str, "unset");

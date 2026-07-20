@@ -178,8 +178,7 @@ verve_env_finalize (GObject *object)
   g_thread_join (env->load_thread);
 
   /* Free path list */
-  if (G_LIKELY (env->paths != NULL))
-    g_strfreev (env->paths);
+  g_strfreev (env->paths);
 
   /* Free binaries list */
   if (G_LIKELY (env->binaries != NULL))
