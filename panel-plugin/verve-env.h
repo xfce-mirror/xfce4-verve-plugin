@@ -26,26 +26,18 @@
 
 #include <glib-object.h>
 
-G_BEGIN_DECLS;
+G_BEGIN_DECLS
 
-typedef struct _VerveEnvClass VerveEnvClass;
-typedef struct _VerveEnv      VerveEnv;
-  
-#define VERVE_TYPE_ENV            (verve_env_get_type ())
-#define VERVE_ENV(obj)            (G_TYPE_CHECK_INSTANCE_CAST ((obj), VERVE_TYPE_ENV, VerveEnv))
-#define VERVE_ENV_CLASS(klass)    (G_TYPE_CHECK_CLASS_CAST ((klass, VERVE_TYPE_ENV, VerveEnvClass)))
-#define VERVE_IS_ENV(obj)         (G_TYPE_CHECK_INSTANCE_TYPE ((obj), VERVE_TYPE_ENV))
-#define VERVE_IS_ENV_CLASS(klass) (G_TYPE_CHECK_CLASS_TYPE ((klass), VERVE_TYPE_ENV))
-#define VERVE_ENV_GET_CLASS(obj)  (G_TYPE_INSTANCE_GET_CLASS ((obj), VERVE_TYPE_ENV, VerveEnvClass))
+#define VERVE_TYPE_ENV (verve_env_get_type ())
+G_DECLARE_FINAL_TYPE (VerveEnv, verve_env, VERVE, ENV, GObject)
 
-GType        verve_env_get_type          (void);
 VerveEnv    *verve_env_get               (void);
 gchar      **verve_env_get_path          (VerveEnv *env);
 GList       *verve_env_get_path_binaries (VerveEnv *env);
 
 void         verve_env_shutdown          (void);
 
-G_END_DECLS;
+G_END_DECLS
 
 #endif /* __VERVE_ENV_H__ */
 

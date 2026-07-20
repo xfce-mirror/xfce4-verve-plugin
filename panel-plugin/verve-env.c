@@ -25,25 +25,8 @@
 
 
 
-static void     verve_env_class_init             (gpointer       g_class,
-                                                  gpointer       class_data);
-static void     verve_env_init                   (GTypeInstance *instance,
-                                                  gpointer       g_class);
 static void     verve_env_finalize               (GObject       *object);
-static void     verve_env_load_binaries          (VerveEnv      *env);
 static gpointer verve_env_load_thread            (gpointer       user_data);
-
-
-
-struct _VerveEnvClass
-{
-  GObjectClass __parent__;
-
-  guint        load_binaries_signal;
-
-  /* Signals */
-  void (*load_binaries) (VerveEnv *env);
-};
 
 
 
@@ -64,72 +47,32 @@ struct _VerveEnv
 
 
 
-static GObjectClass *verve_env_parent_class;
+G_DEFINE_TYPE (VerveEnv, verve_env, G_TYPE_OBJECT)
 
 
 
-GType
-verve_env_get_type (void)
+void
+verve_env_class_init (VerveEnvClass *klass)
 {
-  static GType type = G_TYPE_INVALID;
-  
-  if (G_UNLIKELY (type == G_TYPE_INVALID))
-    {
-      static const GTypeInfo info = 
-      {
-        sizeof (VerveEnvClass),
-        NULL,
-        NULL,
-        verve_env_class_init,
-        NULL,
-        NULL,
-        sizeof (VerveEnv),
-        0,
-        verve_env_init,
-        NULL,
-      };
-      
-      type = g_type_register_static (G_TYPE_OBJECT, "VerveEnv", &info, 0);
-    }
-    
-  return type;
+  GObjectClass  *gobject_class = G_OBJECT_CLASS (klass);
+
+  gobject_class->finalize = verve_env_finalize;
+
+  /* Register "load-binaries" signal */
+  g_signal_new ("load-binaries",
+                G_TYPE_FROM_CLASS (klass),
+                G_SIGNAL_RUN_LAST,
+                0, NULL, NULL,
+                g_cclosure_marshal_VOID__VOID,
+                G_TYPE_NONE,
+                0);
 }
 
 
 
 void
-verve_env_class_init (gpointer g_class,
-                      gpointer class_data)
+verve_env_init (VerveEnv *env)
 {
-  GObjectClass  *gobject_class = g_class;
-  VerveEnvClass *klass = g_class;
-
-  /* Determine parent class */
-  verve_env_parent_class = g_type_class_peek_parent (klass);
-
-  gobject_class->finalize = verve_env_finalize;
-
-  klass->load_binaries = verve_env_load_binaries;
-
-  /* Register "load-binaries" signal */
-  klass->load_binaries_signal = g_signal_new ("load-binaries", 
-                                              G_TYPE_FROM_CLASS (klass), 
-                                              G_SIGNAL_RUN_LAST,
-                                              G_STRUCT_OFFSET (VerveEnvClass, load_binaries),
-                                              NULL, NULL,
-                                              g_cclosure_marshal_VOID__VOID,
-                                              G_TYPE_NONE,
-                                              0);
-}
-
-
-
-void 
-verve_env_init (GTypeInstance *instance,
-                gpointer       g_class)
-{
-  VerveEnv *env = VERVE_ENV (instance);
-
   env->paths = NULL;
   env->binaries = NULL;
 
@@ -283,14 +226,6 @@ verve_env_load_thread (gpointer user_data)
   g_signal_emit_by_name (env, "load-binaries");
 
   return env->binaries;
-}
-
-
-
-static void
-verve_env_load_binaries (VerveEnv *env)
-{
-  /* Do nothing */
 }
 
 
