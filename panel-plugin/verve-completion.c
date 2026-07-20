@@ -46,17 +46,9 @@ verve_completion_add_items (VerveCompletion *cmp,
   g_return_if_fail (cmp != NULL);
 
   /* optimize adding to cache? */
-  if (cmp->cache)
-    {
-      g_list_free (cmp->cache);
-      cmp->cache = NULL;
-    }
+  g_clear_list (&cmp->cache, NULL);
 
-  if (cmp->prefix)
-    {
-      g_free (cmp->prefix);
-      cmp->prefix = NULL;
-    }
+  g_clear_pointer (&cmp->prefix, g_free);
 
   it = items;
   while (it)
@@ -72,12 +64,9 @@ verve_completion_clear_items (VerveCompletion *cmp)
 {
   g_return_if_fail (cmp != NULL);
 
-  g_list_free (cmp->items);
-  cmp->items = NULL;
-  g_list_free (cmp->cache);
-  cmp->cache = NULL;
-  g_free (cmp->prefix);
-  cmp->prefix = NULL;
+  g_clear_list (&cmp->items, NULL);
+  g_clear_list (&cmp->cache, NULL);
+  g_clear_pointer (&cmp->prefix, g_free);
 }
 
 
@@ -118,8 +107,7 @@ verve_completion_complete (VerveCompletion *cmp,
   if (!done)
     {
       /* normal code */
-      g_list_free (cmp->cache);
-      cmp->cache = NULL;
+      g_clear_list (&cmp->cache, NULL);
       list = cmp->items;
       while (*prefix && list)
         {
@@ -130,11 +118,7 @@ verve_completion_complete (VerveCompletion *cmp,
           list = list->next;
         }
     }
-  if (cmp->prefix)
-    {
-      g_free (cmp->prefix);
-      cmp->prefix = NULL;
-    }
+  g_clear_pointer (&cmp->prefix, g_free);
   if (cmp->cache)
     cmp->prefix = g_strdup (prefix);
 

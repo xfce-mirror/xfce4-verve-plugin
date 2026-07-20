@@ -141,11 +141,7 @@ verve_plugin_focus_timeout_reset (VervePlugin *verve)
   g_return_if_fail (verve->input != NULL || GTK_IS_ENTRY (verve->input));
 
   /* Unregister timeout */
-  if (G_LIKELY (verve->focus_timeout != 0))
-    {
-      g_source_remove (verve->focus_timeout);
-      verve->focus_timeout = 0;
-    }
+  g_clear_handle_id (&verve->focus_timeout, g_source_remove);
 }
 
 

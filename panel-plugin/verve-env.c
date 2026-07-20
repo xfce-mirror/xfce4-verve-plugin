@@ -181,11 +181,7 @@ verve_env_finalize (GObject *object)
   g_strfreev (env->paths);
 
   /* Free binaries list */
-  if (G_LIKELY (env->binaries != NULL))
-    {
-      g_list_free_full (env->binaries, g_free);
-      env->binaries = NULL;
-    }
+  g_clear_list (&env->binaries, g_free);
 
   G_OBJECT_CLASS (verve_env_parent_class)->finalize (object);
 }
