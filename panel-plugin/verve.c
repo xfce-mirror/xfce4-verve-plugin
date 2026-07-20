@@ -308,8 +308,11 @@ verve_is_directory (const gchar *str,
     int result;
 
     /* Avoid opening directories with the same name as an existing executable. */
-    if (g_find_program_in_path (str))
+    gchar *path = g_find_program_in_path (str);
+    if (path != NULL) {
+      g_free (path);
       return NULL;
+    }
 
     /* Run wordexp with command substitution turned off */
     result = wordexp(str, &w, WRDE_NOCMD);
