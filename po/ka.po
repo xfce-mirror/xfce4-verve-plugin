@@ -1,0 +1,152 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR Xfce
+# This file is distributed under the same license as the xfce-panel-plugins.xfce4-verve-plugin package.
+# 
+# Translators:
+msgid ""
+msgstr ""
+"Project-Id-Version: Xfce Panel Plugins\n"
+"Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
+"POT-Creation-Date: 2025-07-18 11:08+0200\n"
+"PO-Revision-Date: 2013-07-03 19:26+0000\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Georgian (http://app.transifex.com/xfce/xfce-panel-plugins/language/ka/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ka\n"
+"Plural-Forms: nplurals=2; plural=(n!=1);\n"
+
+#: panel-plugin/verve.c:98
+#, c-format
+msgid "Could not execute command (exit status %d)"
+msgstr "ბრძანების შესრულება შეუძლებელია (გასვლის სტატუსი %d)"
+
+#. Generate error message
+#: panel-plugin/verve-plugin.c:367
+msgid "Could not execute command:"
+msgstr "ბრძანების შესრულება შეუძლებელია:"
+
+#. Create properties dialog
+#: panel-plugin/verve-plugin.c:1103
+msgid "Verve"
+msgstr "Verve"
+
+#: panel-plugin/verve-plugin.c:1106
+msgid "_Close"
+msgstr "და_ხურვა"
+
+#: panel-plugin/verve-plugin.c:1127
+msgid "General"
+msgstr "ზოგადი"
+
+#. Frame for appearance settings
+#: panel-plugin/verve-plugin.c:1132
+msgid "Appearance"
+msgstr "გარეგნობა"
+
+#. Plugin size label
+#: panel-plugin/verve-plugin.c:1148
+msgid "Width (in chars):"
+msgstr "სიგანე (სიმბოლოებში):"
+
+#. Plugin label label
+#: panel-plugin/verve-plugin.c:1173
+msgid "Label:"
+msgstr "ჭდე:"
+
+#. Frame for color settings
+#: panel-plugin/verve-plugin.c:1190
+msgid "Colors"
+msgstr "ფერები"
+
+#. Plugin background color label
+#: panel-plugin/verve-plugin.c:1206
+msgid "Background color:"
+msgstr "ფონის ფერი:"
+
+#. Plugin foreground color label
+#: panel-plugin/verve-plugin.c:1232
+msgid "Text color:"
+msgstr "ტექსტის ფერი:"
+
+#. Frame for behaviour settings
+#: panel-plugin/verve-plugin.c:1253
+msgid "History"
+msgstr "ისტორია"
+
+#. History length label
+#: panel-plugin/verve-plugin.c:1269
+msgid "Number of saved history items:"
+msgstr "შენახული ისტორიის ელემენტების რაოდენობა:"
+
+#. Second tab
+#: panel-plugin/verve-plugin.c:1289 panel-plugin/verve-plugin.c:1293
+msgid "Behaviour"
+msgstr "ქცევა"
+
+#. Pattern types frame label
+#: panel-plugin/verve-plugin.c:1302
+msgid "Enable support for:"
+msgstr "მხარდაჭერის ჩართვა:"
+
+#. Command type: URL
+#: panel-plugin/verve-plugin.c:1308
+msgid "URLs (http/https/ftp/ftps)"
+msgstr "URLs (http/https/ftp/ftps)"
+
+#. Command type: email address
+#: panel-plugin/verve-plugin.c:1316
+msgid "Email addresses"
+msgstr "ელფოსტის მისამართები"
+
+#. Command type: directory path
+#: panel-plugin/verve-plugin.c:1324
+msgid "Directory paths"
+msgstr "საქაღალდის ბილიკები"
+
+#. wordexp checkbox
+#: panel-plugin/verve-plugin.c:1332
+msgid "Expand variables with wordexp"
+msgstr "ცვლადების გაფართოება wordexp-ით"
+
+#. Command type: !bang
+#: panel-plugin/verve-plugin.c:1343
+msgid "DuckDuckGo queries (starting with !)"
+msgstr "DuckDuckGo-ის მოთხოვნები (იწყება სიმბოლოთი !)"
+
+#. Command type: I'm feeling ducky (\)
+#: panel-plugin/verve-plugin.c:1351
+msgid "DuckDuckGo queries (starting with \\)"
+msgstr "DuckDuckGo-ის მოთხოვნები (იწყება სიმბოლოთი \\)"
+
+#. Fallback if the above don't match
+#: panel-plugin/verve-plugin.c:1359
+msgid "If the above patterns don't match:"
+msgstr "თუ ზემორე ნიმუშები არ ემთხვევა:"
+
+#. Smart bookmark radio button
+#: panel-plugin/verve-plugin.c:1365
+msgid "Use smart bookmark URL"
+msgstr "ჭკვიანი სანიშნეს URL-ის გამოყენება"
+
+#. Executable command radio button (smart bookmark off)
+#: panel-plugin/verve-plugin.c:1387
+msgid "Run as executable command"
+msgstr "გაშვება შესრულებადი ბრძანების სახით"
+
+#. Use shell checkbox
+#: panel-plugin/verve-plugin.c:1394
+msgid ""
+"Run command with $SHELL -i -c\n"
+"(enables alias and variable expansion)"
+msgstr "ბრძანების გაშვება გარსით $SHELL -i -c\n(ჩართავს ფსევდონიმებისა და ცვლადების გაფართოებას)"
+
+#: panel-plugin/verve-plugin.c:1424
+#: panel-plugin/xfce4-verve-plugin.desktop.in:6
+msgid "Command line interface with auto-completion and command history"
+msgstr "ბრძანების სტრიქონის ინტერფეისი ავტოდასრულებითა და ბრძანებების ისტორიით"
+
+#: panel-plugin/xfce4-verve-plugin.desktop.in:5
+msgid "Verve Command Line"
+msgstr "Verve-ის ბრძანების სტრიქონი"
