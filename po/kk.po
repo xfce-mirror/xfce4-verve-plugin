@@ -20,7 +20,7 @@ msgstr ""
 #: panel-plugin/verve.c:98
 #, c-format
 msgid "Could not execute command (exit status %d)"
-msgstr "Команданы орындау мүмкін болмады (шығу күйі %d)"
+msgstr "Команданы орындау мүмкін болмады (шығу қалып-күйі %d)"
 
 #. Generate error message
 #: panel-plugin/verve-plugin.c:367
@@ -43,7 +43,7 @@ msgstr "Жалпы"
 #. Frame for appearance settings
 #: panel-plugin/verve-plugin.c:1132
 msgid "Appearance"
-msgstr "Сыртқы түрі"
+msgstr "Сыртқы көрініс"
 
 #. Plugin size label
 #: panel-plugin/verve-plugin.c:1148
@@ -53,7 +53,7 @@ msgstr "Ені (таңбамен):"
 #. Plugin label label
 #: panel-plugin/verve-plugin.c:1173
 msgid "Label:"
-msgstr "Белгі:"
+msgstr "Жапсырма:"
 
 #. Frame for color settings
 #: panel-plugin/verve-plugin.c:1190
@@ -73,7 +73,7 @@ msgstr "Мәтін түсі:"
 #. Frame for behaviour settings
 #: panel-plugin/verve-plugin.c:1253
 msgid "History"
-msgstr "Тарихы"
+msgstr "Тарих"
 
 #. History length label
 #: panel-plugin/verve-plugin.c:1269
@@ -83,7 +83,7 @@ msgstr "Сақталған тарих элементтерінің саны:"
 #. Second tab
 #: panel-plugin/verve-plugin.c:1289 panel-plugin/verve-plugin.c:1293
 msgid "Behaviour"
-msgstr "Мінез-құлығы"
+msgstr "Жұмыс тәртібі"
 
 #. Pattern types frame label
 #: panel-plugin/verve-plugin.c:1302
@@ -123,7 +123,7 @@ msgstr "DuckDuckGo сұраулары (\\ таңбасынан басталат�
 #. Fallback if the above don't match
 #: panel-plugin/verve-plugin.c:1359
 msgid "If the above patterns don't match:"
-msgstr "Егер жоғарыдағы үлгілер сәйкес келмесе:"
+msgstr "Жоғарыдағы өрнектер сәйкес келмесе:"
 
 #. Smart bookmark radio button
 #: panel-plugin/verve-plugin.c:1365
@@ -133,7 +133,7 @@ msgstr "Ақылды бетбелгі URL адресін қолдану"
 #. Executable command radio button (smart bookmark off)
 #: panel-plugin/verve-plugin.c:1387
 msgid "Run as executable command"
-msgstr "Орындалатын пәрмен ретінде жіберу"
+msgstr "Орындалатын команда ретінде іске қосу"
 
 #. Use shell checkbox
 #: panel-plugin/verve-plugin.c:1394
@@ -145,7 +145,7 @@ msgstr "Команданы $SHELL -i -c арқылы орындау\n(алиас
 #: panel-plugin/verve-plugin.c:1424
 #: panel-plugin/xfce4-verve-plugin.desktop.in:6
 msgid "Command line interface with auto-completion and command history"
-msgstr "Авто-толықтыруы және пәрмендер тарихы бар пәрмендер жолы интерфейсі"
+msgstr "Автоматты толықтыруы және командалар тарихы бар командалық жол интерфейсі"
 
 #: panel-plugin/xfce4-verve-plugin.desktop.in:5
 msgid "Verve Command Line"
